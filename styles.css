@@ -5,3 +5,55 @@
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@keyframes spin{to{transform:rotate(360deg)}}@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:850px){.app-shell{padding:0 32px}.home-screen{grid-template-columns:1fr 1fr}.hero-art{transform:scale(.88);margin:0 -24px}.hero-copy h1{font-size:52px}.feature-row{gap:13px}}@media(max-width:640px){.app-shell{padding:0 20px}.topbar{height:66px}.top-note{font-size:8px;letter-spacing:.8px}.home-screen{min-height:calc(100svh - 66px);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:57px 0 72px}.hero-copy{padding:0}.hero-copy h1{font-size:47px;letter-spacing:-2.8px;margin:23px 0 14px}.intro{font-size:12px}.feature-row{margin:23px 0 26px;gap:12px;font-size:10px}.feature-icon{width:18px;height:18px}.hero-art{height:270px;transform:scale(.72);transform-origin:top center;margin:2px -45px -65px}.hero-art:before{width:320px;height:320px}.record{width:215px;height:215px}.record-back{width:205px;height:205px}.record:before{width:135px;height:135px}.home-footer{bottom:19px;font-size:7px;letter-spacing:.6px}.quiz-screen{padding:36px 0 25px}.quiz-heading{margin-bottom:22px}.quiz-heading h1{font-size:25px;letter-spacing:-1px}.score-pill{padding:8px 10px;gap:8px}.score-pill span{font-size:9px}.question-card{padding:19px 17px 17px;border-radius:14px}.clue-art{height:95px;margin-top:11px}.clue-disc{height:77px;width:77px}.clue-disc-center{height:28px;width:28px}.clue-content{padding:11px 0 16px}.clue-content h2{font-size:20px}.clue-sentence{font-size:11px}.answer-area{gap:7px}.answer-area input{padding:0 10px;font-size:11px}.submit-button{padding:0 11px;gap:7px;font-size:10px}.feedback{flex-wrap:wrap}.feedback-copy{min-width:120px}.next-button{margin-left:auto}.quiz-footer{font-size:7px}.result-screen{min-height:calc(100svh - 66px)}.result-card{min-height:550px;padding-top:33px}.result-card h1{font-size:20px}.result-confetti span:nth-child(1){left:29px}.result-confetti span:nth-child(2){right:30px}}@media(max-width:375px){.app-shell{padding:0 15px}.hero-copy h1{font-size:42px}.feature-row{gap:8px}.feature-row>span{gap:5px}.answer-area{flex-direction:column}.answer-area input,.submit-button{height:43px}.hero-art{margin-top:4px}.quiz-heading h1{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Warm, paper-like pastel palette with a handwritten Korean display face. */
+:root{font-family:'Gaegu','DM Sans','Noto Sans KR',sans-serif;color:#4b3b3c;background:#fffaf7;--ink:#4b3b3c;--muted:#938080;--purple:#df927a;--purple-dark:#d27a82;--line:#f0e0dc;--mint:#c7eadc}
+body{background:linear-gradient(125deg,#fff7e8 0%,#fffdfb 46%,#fff0f3 100%);background-attachment:fixed}
+.topbar{border-bottom-color:rgba(234,204,192,.62)}
+.brand{font-size:19px;letter-spacing:0}
+.brand-mark{border-color:#df927a}.brand-mark span{background:#df927a}
+.top-note,.home-footer,.quiz-footer,.card-index,.progress-label,.card-tag,.work-label,.artist-chip small,.art-caption,.result-footer{font-family:'DM Sans','Noto Sans KR',sans-serif}
+.eyebrow{font-size:13px;letter-spacing:.7px}
+.eyebrow-dot{background:#e8a276;box-shadow:0 0 0 4px rgba(232,162,118,.14)}
+.hero-copy h1{font-size:clamp(54px,5.2vw,72px);letter-spacing:-1.8px}
+.hero-copy h1 span{background:linear-gradient(100deg,#e1a365,#df8e9f);background-clip:text;-webkit-background-clip:text;color:transparent}
+.intro{font-size:17px;color:#8e7979;letter-spacing:0}
+.feature-row{font-size:14px;color:#766765;gap:20px}
+.feature-icon{background:#fff0e3;color:#d48c68;border-radius:8px;font-size:14px}
+.primary-button{background:linear-gradient(110deg,#e5a26a,#df9298);box-shadow:0 9px 18px rgba(216,139,125,.22)}
+.primary-button:hover{background:linear-gradient(110deg,#d98e58,#d87f88);box-shadow:0 12px 22px rgba(216,139,125,.27)}
+.start-button,.replay-button{font-size:16px}
+.quiet-note{font-size:13px;color:#a98f8c}
+.hero-art:before{background:linear-gradient(140deg,#fff0d7,#fae3e9)}
+.art-orbit{border-color:#f0d8c9}.orbit-two{border-color:#f2dfe0}
+.record-back{background:repeating-radial-gradient(circle at center,#f6d1bd 0 1px,#eab0a6 2px 4px,#f6d1bd 4.5px 5px);box-shadow:0 14px 30px rgba(197,137,119,.17)}
+.record-label{background:linear-gradient(135deg,#ffe4bd,#f7c4d1);color:#875965}
+.sound-wave i{background:#dc9b7c}.art-caption{color:#bb9993}.caption-bottom b{color:#dc8996}
+.floating-note{color:#dc8996}
+.home-footer{color:#ad9491}
+.quiz-heading h1{font-family:'Gaegu','Noto Sans KR',sans-serif;font-size:39px;letter-spacing:-.5px}
+.score-pill{border-color:#f0e0dc}.score-pill strong{color:#d8848d}
+.progress-track{background:#f3e4e2}.progress-track span{background:linear-gradient(90deg,#e7a366,#e397a4)}
+.question-card{border-color:#f0e3df;box-shadow:0 14px 44px rgba(110,75,73,.06)}
+.clue-art{background:linear-gradient(120deg,#fff1dd,#fff0f3)}
+.clue-disc-center{background:#f4c4c8;color:#9e6270}
+.clue-star{color:#de9c68}.star-right{color:#dc929c}
+.clue-content h2{font-family:'Gaegu','Noto Sans KR',sans-serif;font-size:29px;letter-spacing:0}
+.clue-sentence{font-size:15px;color:#927e7d}
+.artist-chip{background:#fff8f5}.artist-avatar{background:#ffeddf;color:#d48769}.artist-chip strong{font-family:'Gaegu','Noto Sans KR',sans-serif;font-size:16px;color:#685353}
+.answer-area input{background:#fffdfc;border-color:#f0e0dc;font-family:'Gaegu','Noto Sans KR',sans-serif;font-size:17px}
+.answer-area input:focus{border-color:#e5a29b;box-shadow:0 0 0 3px rgba(223,146,154,.12)}
+.submit-button{background:linear-gradient(110deg,#df9b68,#d98291);font-family:'Gaegu','Noto Sans KR',sans-serif;font-size:16px}.submit-button:hover{background:linear-gradient(110deg,#cf8959,#cc7181)}
+.input-hint{font-family:'Gaegu','Noto Sans KR',sans-serif;font-size:14px;color:#ab9290}
+.feedback{background:#f2faf5;border-color:#dcede3}.feedback.incorrect{background:#fff5f2;border-color:#f4ded9}
+.feedback-copy strong,.feedback.incorrect .feedback-copy strong{font-family:'Gaegu','Noto Sans KR',sans-serif;font-size:16px}.feedback-copy span{font-size:13px}
+.next-button{color:#ac6474;border-color:#f0d8dc;font-family:'Gaegu','Noto Sans KR',sans-serif;font-size:15px}.next-button:hover{background:#fff4f4}
+.quiz-footer>span:nth-child(2),.quiz-footer b{color:#df9298}
+.result-card{border-color:#f0e2dd;box-shadow:0 15px 50px rgba(110,75,73,.06)}
+.result-card:before{background:#fff2df}.result-card:after{background:#ffedf1}
+.result-record span{background:linear-gradient(135deg,#ffe2bd,#f5c2cf);color:#925e6b}
+.result-card h1{font-family:'Gaegu','Noto Sans KR',sans-serif;font-size:31px;letter-spacing:0}
+.result-score strong{color:#dc8996}.result-message{font-family:'Gaegu','Noto Sans KR',sans-serif;font-size:16px;color:#857070}
+.text-button{font-family:'Gaegu','Noto Sans KR',sans-serif;font-size:14px}
+.result-confetti span{color:#e6a476}.result-confetti span:nth-child(4){color:#df9298}
+@media(max-width:640px){.hero-copy h1{font-size:52px;letter-spacing:-1.6px}.intro{font-size:15px}.feature-row{font-size:12px}.start-button{font-size:15px}.quiz-heading h1{font-size:33px}.clue-content h2{font-size:26px}.clue-sentence{font-size:13px}}
