@@ -249,8 +249,15 @@ function renderOutcome(item) {
     <div class="source-links">${item.sources.map((source) => `<a class="source-link" href="${source.url}" target="_blank" rel="noopener noreferrer"><span>${source.label}<small class="source-org">${source.org}</small></span><span>원문 보기 ↗</span></a>`).join('')}</div>`;
 }
 
-function readQuota(item, stage) {
-  try { return JSON.parse(localStorage.getItem(`constitution-quota-${item.id}`) || '{}'); } catch { return {}; }
+function readQuota(item) {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(`constitution-quota-v2-${item.id}`) || '{}');
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return {};
+    return Object.fromEntries(Object.entries(saved).map(([key, value]) => {
+      const count = Number(value);
+      return [key, Number.isFinite(count) ? Math.max(0, Math.min(8, Math.floor(count))) : 0];
+    }));
+  } catch { return {}; }
 }
 function renderAiBox(item, stage) {
   const quota = readQuota(item, stage);
@@ -323,7 +330,7 @@ async function askGuide(form) {
   const total = Object.values(quota).reduce((sum, value) => sum + Number(value || 0), 0);
   if ((quota[stage] || 0) >= 2 || total >= 8) { showToast('이 사건의 질문 횟수 한도에 도달했습니다.'); renderStep(); return; }
   quota[stage] = (quota[stage] || 0) + 1;
-  localStorage.setItem(`constitution-quota-${item.id}`, JSON.stringify(quota));
+  sessionStorage.setItem(`constitution-quota-v2-${item.id}`, JSON.stringify(quota));
   const historyKey = `${item.id}:${stage}`;
   const history = appState.aiHistory[historyKey] ||= [];
   history.push({ role: 'student', text: question });
