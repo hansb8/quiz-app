@@ -154,7 +154,7 @@ function openCase(id) {
 
 function renderStepNav() {
   document.querySelector('#step-nav').innerHTML = steps.map((label, index) => `
-    <button type="button" class="step-nav-item ${index === appState.step ? 'active' : ''} ${index < appState.step ? 'done' : ''}" data-step="${index}" ${index > appState.step ? 'aria-label="${label} (이전 단계를 완료하면 열립니다)"' : ''}>
+    <button type="button" class="step-nav-item ${index === appState.step ? 'active' : ''} ${index < appState.step ? 'done' : ''}" data-step="${index}" ${index > appState.step ? `aria-label="${label} (이전 단계를 완료하면 열립니다)"` : ''}>
       <span class="step-number">${index < appState.step ? '✓' : String(index + 1).padStart(2, '0')}</span>${label}
     </button>`).join('');
   document.querySelectorAll('[data-step]').forEach((button) => button.addEventListener('click', () => {
@@ -287,7 +287,8 @@ function bindStepEvents() {
     const textarea = document.querySelector('#fact-note');
     if (!clue || !textarea) return;
     const saved = appState.judgments[item.id] ||= {};
-    const note = `단서 ${Number(button.dataset.clue) + 1}: ${clue}`;
+    const clueText = clue.replace(/^단서\s*\d+\s*[·:：-]?\s*/, '');
+    const note = `단서 ${Number(button.dataset.clue) + 1}: ${clueText}`;
     if ((saved.factNote || '').includes(note)) { showToast('이미 메모에 담은 단서입니다.'); return; }
     textarea.value = `${textarea.value.trim()}${textarea.value.trim() ? '\n' : ''}${note}`;
     saved.factNote = textarea.value;
