@@ -46,7 +46,7 @@ const cases = [
     id: 'assembly-zone', no: '03', label: '실제 헌재 결정 · 현행법 반영', badge: '실제 사건 체험', title: '공관 주변 집회를 일괄 금지해야 할까?', short: '국회의장 공관 인근 집회 금지 사건',
     summary: '기관의 기능과 안전을 지키기 위해 집회의 자유를 어디까지 제한할 수 있을까요?',
     intro: '2019년 12월 18일 시민 3명은 국회의장 공관 정문 앞, 공관 경계에서 100미터 이내에서 확성기로 구호를 외치고 피켓을 든 채 누워 집회에 참가했습니다. 경찰의 장소 이동 요청에도 응하지 않아 집시법 위반으로 기소됐고, 재판을 맡은 법원은 금지 조항의 위헌 여부를 헌법재판소에 제청했습니다.',
-    scene: { label: '판례 기록 역할극 · 위헌법률심판 쟁점 정리', note: '실제 결정문에 기재된 사실과 판단을 바탕으로 대화를 교육용으로 재구성했습니다. 인용문이 아닙니다.', turns: [['사건 기록 낭독자', '2019년 12월 18일, 참가자 3명이 공관 정문 앞에서 확성기로 구호를 외치고 피켓을 들며 누웠습니다. 경찰의 이동 요청에는 응하지 않았습니다.', '단서 1 · 개인의 행동 사실과 법률이 일괄 금지한 범위를 구분하세요.'], ['법률 조항 검토자', '당시 집시법은 공관 경계 100미터 안의 옥외집회를 원칙적으로 금지했고, 위반 참가자를 처벌할 수 있었습니다.', '단서 2 · 구체적 위험이 있었는지와 무관하게 장소만으로 금지되는 구조인지 살펴보세요.'], ['재판관 역할', '공관의 기능·안전은 보호할 가치가 있습니다. 그렇다면 주변의 모든 장소와 모든 규모의 집회를 같은 방식으로 금지해야 할까요?', '단서 3 · 목적의 정당성·수단의 적합성과 최소 침해는 별개의 질문입니다.'], ['결정문 검토자', '헌재는 공관 출입과 무관하거나 물리적으로 가로막힌 곳, 대규모로 번질 우려가 낮은 집회까지 예외 없이 금지한 점을 문제 삼았습니다.', '단서 4 · 덜 제한적인 대안과 예외 설정 가능성이 헌재 판단의 핵심 단서입니다.']] },
+    scene: { label: '판례 기록 역할극 · 위헌법률심판 쟁점 정리', note: '실제 결정문에 기재된 사실과 판단을 바탕으로 대화를 교육용으로 재구성했습니다. 인용문이 아닙니다.', turns: [['사건 기록 낭독자', '2019년 12월 18일, 참가자 3명이 공관 정문 앞에서 확성기로 구호를 외치고 피켓을 들며 누웠습니다. 경찰의 이동 요청에는 응하지 않았습니다.', '단서 1 · 개인의 행동 사실과 법률이 일괄 금지한 범위를 구분하세요.'], ['법률 조항 검토자', '당시 집시법은 공관 경계 100미터 안의 옥외집회를 원칙적으로 금지했고, 위반 참가자를 처벌할 수 있었습니다.', '단서 2 · 구체적 위험이 있었는지와 무관하게 장소만으로 금지되는 구조인지 살펴보세요.'], ['재판관 역할', '공관의 기능·안전은 보호할 가치가 있습니다. 그렇다면 주변의 모든 장소와 모든 규모의 집회를 같은 방식으로 금지해야 할까요?', '단서 3 · 목적의 정당성·수단의 적합성과 최소 침해는 별개의 질문입니다.'], ['결정문 검토자', '기록에는 공관 출입 동선, 집회 장소와 규모, 실제 업무 방해 여부를 살펴볼 수 있는 여러 사정이 담겨 있습니다.', '단서 4 · 제한의 범위와 개별 상황을 함께 비교해 보세요.']] },
     type: '실제 사건 · 집회의 자유', status: '실제 헌재 사건', rights: ['집회·결사의 자유', '표현의 자유'], articles: ['21', '37-2'],
     issue: '공관 보호라는 목적은 정당하더라도, 주변의 모든 집회를 예외 없이 금지하는 것이 필요한 최소한의 제한일까요?',
     fictional: '실제 사건의 쟁점을 고등학생 수준으로 재구성했습니다. 장소와 법 적용에 관한 세부 사실은 공식 결정문을 기준으로 확인합니다.',
@@ -65,7 +65,7 @@ const cases = [
     id: 'impeachment', no: '04', label: '실제 헌재 결정 · 탄핵심판', badge: '실제 사건 체험', title: '대통령 탄핵심판, 헌법은 어떻게 작동했을까?', short: '2024헌나8 대통령 탄핵심판',
     summary: '대통령의 권한도 헌법과 법률의 통제를 받는 이유는 무엇일까요?',
     intro: '2024년 12월 3일 밤 비상계엄이 선포되고 계엄사령부 포고령이 발령됐습니다. 국회에 군경이 투입되고 국회 출입이 통제됐으며, 국회는 12월 4일 새벽 재석 의원 190명 전원 찬성으로 계엄 해제 요구 결의를 가결했습니다. 국회는 12월 14일 탄핵소추안을 가결했고, 헌법재판소는 2025년 4월 4일 파면을 결정했습니다.',
-    scene: { label: '판례 기록 역할극 · 탄핵심판 평의 메모', note: '공개된 헌법재판소 결정 요지를 바탕으로 대화를 재구성했습니다. 실제 재판관 발언이나 결정문 직접 인용이 아닙니다.', turns: [['기록관', '계엄 선포 뒤 포고령은 국회·지방의회·정당 활동과 일체의 정치활동을 금지했습니다. 위반하면 영장 없이 체포·구금·압수·수색할 수 있도록 했습니다.', '단서 1 · 제한된 기본권의 범위와 영장주의·헌법 제77조 제3항을 함께 확인하세요.'], ['국회 측 대리인 역할', '계엄 해제 요구 결의를 심의하려는 국회의장과 의원들의 출입이 통제됐습니다. 헌법은 국회에 계엄 해제 요구권을 둡니다.', '단서 2 · 국가긴급권을 행사한 권력이 헌법상 통제 절차의 작동을 막았는지 살펴보세요.'], ['정부 측 주장 역할', '정치적 갈등과 국정의 어려움이 국가 위기였다는 주장이 제기됐습니다. 위기라고 부르는 것만으로 헌법상 비상계엄 요건이 충족될까요?', '단서 3 · 헌재는 실제적·객관적 비상사태와 평상시 수단으로 대응할 수 있는지 심사했습니다.'], ['재판부 검토 역할', '헌재는 계엄 선포의 요건·절차, 국회에 대한 군경 투입, 포고령, 선관위 압수수색 등을 각각 검토한 뒤 위반의 중대성을 판단했습니다.', '단서 4 · 파면 여부는 위반 유무뿐 아니라 헌법질서에 미친 영향과 신임 배반의 중대성까지 연결됩니다.']] },
+    scene: { label: '판례 기록 역할극 · 탄핵심판 평의 메모', note: '공개된 헌법재판소 결정 요지를 바탕으로 대화를 재구성했습니다. 실제 재판관 발언이나 결정문 직접 인용이 아닙니다.', turns: [['기록관', '계엄 선포 뒤 포고령은 국회·지방의회·정당 활동과 일체의 정치활동을 금지했습니다. 위반하면 영장 없이 체포·구금·압수·수색할 수 있도록 했습니다.', '단서 1 · 제한된 기본권의 범위와 영장주의·헌법 제77조 제3항을 함께 확인하세요.'], ['국회 측 대리인 역할', '계엄 해제 요구 결의를 심의하려는 국회의장과 의원들의 출입이 통제됐습니다. 헌법은 국회에 계엄 해제 요구권을 둡니다.', '단서 2 · 국가긴급권을 행사한 권력이 헌법상 통제 절차의 작동을 막았는지 살펴보세요.'], ['정부 측 주장 역할', '정치적 갈등과 국정의 어려움이 국가 위기였다는 주장이 제기됐습니다. 위기라고 부르는 것만으로 헌법상 비상계엄 요건이 충족될까요?', '단서 3 · 실제적·객관적 비상사태였는지, 평상시 수단으로 대응할 수 있었는지 확인하세요.'], ['재판부 검토 역할', '계엄 선포의 요건·절차, 국회에 대한 군경 투입, 포고령, 선관위 압수수색 등 여러 쟁점이 심리 기록에 올라 있습니다.', '단서 4 · 확인된 위반 사실과 그 영향이 공직 유지 여부의 기준에 어떻게 연결되는지 살펴보세요.']] },
     type: '실제 사건 · 통치구조', status: '실제 헌재 사건', rights: ['국민주권주의', '권력분립', '법치주의', '탄핵심판'], articles: ['1', '65', '77', '111'],
     issue: '대통령의 헌법·법률 위반이 확인될 때, 어떤 기준과 절차를 거쳐 파면 여부를 결정해야 할까요?',
     fictional: '실제 공적 사건을 교육용으로 요약합니다. 당사자에 대한 조롱·추측 대신 헌법 조항, 확인된 절차와 헌재 결정 이유를 중심으로 탐구합니다.',
@@ -203,12 +203,24 @@ function renderFirstJudgment(item) {
 
 function renderFacts(item) {
   const scene = item.scene;
-  return `${header('03', item.id === 'assembly-zone' || item.id === 'impeachment' ? '실제 사건 속으로' : '가상 사건 역할극', '대화 속 사실 단서를 확인하고 헌법 판단의 방향을 스스로 찾아보세요.')}
-    <section class="scene-board"><div class="scene-board-head"><span class="scene-kicker">CASE FILE · ROLE PLAY</span><h3>${escapeHtml(scene.label)}</h3><p>${escapeHtml(scene.note)}</p></div><div class="scene-turns">${scene.turns.map(([speaker, line, clue], index) => `<article class="scene-turn"><div class="scene-speaker"><span>${String(index + 1).padStart(2, '0')}</span><strong>${escapeHtml(speaker)}</strong></div><p class="scene-line">“${escapeHtml(line)}”</p><details class="clue-reveal"><summary>단서 확인 <span>힌트 보기 ↘</span></summary><div class="clue-body"><strong>판단 단서</strong><p>${escapeHtml(clue)}</p><button type="button" class="clue-add" data-clue="${index}">이 단서를 메모에 담기 +</button></div></details></article>`).join('')}</div><p class="scene-instruction">대화의 한 문장이 판결을 결정하지는 않습니다. 사실과 주장, 헌법 기준을 연결할 수 있는 단서를 찾아보세요.</p></section>
-    <div class="data-list">${item.facts.map(([title, text], index) => `<div class="data-row"><span class="row-number">${String(index + 1).padStart(2, '0')}</span><div><strong>${title}</strong><p>${text}</p></div></div>`).join('')}</div>
-    <h3 class="subheading">사건의 흐름</h3><div class="timeline">${item.timeline.map(([date, title, text]) => `<div class="timeline-item"><time>${date}</time><strong>${title}</strong><p>${text}</p></div>`).join('')}</div>
-    <div class="input-block"><label for="fact-note">발견한 단서와 판단의 연결</label><textarea id="fact-note" placeholder="단서가 된 사실은 무엇이며, 어떤 헌법 원리·기준과 연결되나요?">${escapeHtml(appState.judgments[item.id]?.factNote || '')}</textarea></div>
+  const saved = appState.judgments[item.id] || {};
+  const revealed = Boolean(saved.answerRevealed);
+  return `${header('03', item.id === 'assembly-zone' || item.id === 'impeachment' ? '실제 사건 속으로' : '가상 사건 역할극', '대화를 읽고 먼저 나만의 메모를 작성해 보세요. 자료와 판단 과정은 확인을 거친 뒤 공개됩니다.')}
+    <section class="scene-board"><div class="scene-board-head"><span class="scene-kicker">CASE FILE · ROLE PLAY</span><h3>${escapeHtml(scene.label)}</h3><p>${escapeHtml(scene.note)}</p></div><div class="scene-turns">${scene.turns.map(([speaker, line], index) => `<article class="scene-turn"><div class="scene-speaker"><span>${String(index + 1).padStart(2, '0')}</span><strong>${escapeHtml(speaker)}</strong></div><p class="scene-line">“${escapeHtml(line)}”</p></article>`).join('')}</div><p class="scene-instruction">대화에서 사실과 주장, 아직 확인되지 않은 내용을 구분해 보세요. 판결은 자료를 더 살펴본 뒤 내려도 됩니다.</p></section>
+    <div class="input-block"><label for="fact-note">나의 메모 — 발견한 단서와 현재 판단</label><textarea id="fact-note" placeholder="어떤 사실이 중요해 보이나요? 관련된 기본권이나 헌법 원리는 무엇일까요? 먼저 내 생각을 적어 보세요.">${escapeHtml(saved.factNote || '')}</textarea><p class="small-note">메모를 작성하면 정답 도출 과정을 확인할 수 있습니다. 이 활동에는 하나의 정답보다 근거를 연결하는 과정이 중요합니다.</p></div>
+    ${!revealed ? `<div class="answer-gate"><button type="button" id="check-answer" class="primary-button answer-check" ${saved.factNote?.trim() ? '' : 'disabled'}>정답 확인해보기</button>${saved.answerPrompted ? `<section class="answer-confirmation" id="answer-confirmation" role="alert"><strong>정말 정답을 확인하시겠습니까?</strong><p>작성한 메모를 다시 살펴보고, 확인을 선택하면 사건 자료와 가능한 판단 과정을 볼 수 있습니다.</p><div class="answer-actions"><button type="button" class="secondary-button" data-cancel-answer>메모로 돌아가기</button><button type="button" class="primary-button" data-confirm-answer>정답 도출 과정 보기</button></div></section>` : ''}</div>` : renderAnswerDerivation(item)}
     ${renderAiBox(item, 'facts')}`;
+}
+
+function renderAnswerDerivation(item) {
+  const scene = item.scene;
+  const isActual = item.id === 'assembly-zone' || item.id === 'impeachment';
+  return `<section class="answer-derivation" id="answer-derivation" aria-live="polite"><div class="answer-derivation-head"><span class="scene-kicker">REASONING GUIDE</span><h3>정답 도출의 과정</h3><p>아래는 자료를 헌법 기준에 연결하는 한 가지 예시입니다. 가상 사건은 단일한 정답이 없고, 실제 사건도 요약된 자료 범위에서 살펴봅니다.</p></div>
+    <div class="derivation-step"><span class="derivation-number">1</span><div><strong>역할극에서 찾을 수 있는 단서</strong><ul class="derivation-list">${scene.turns.map(([, , clue]) => `<li>${escapeHtml(clue)}</li>`).join('')}</ul></div></div>
+    <div class="derivation-step"><span class="derivation-number">2</span><div><strong>사건 자료와 경과</strong><div class="data-list">${item.facts.map(([title, text], index) => `<div class="data-row"><span class="row-number">${String(index + 1).padStart(2, '0')}</span><div><strong>${escapeHtml(title)}</strong><p>${escapeHtml(text)}</p></div></div>`).join('')}</div><div class="timeline derivation-timeline">${item.timeline.map(([date, title, text]) => `<div class="timeline-item"><time>${escapeHtml(date)}</time><strong>${escapeHtml(title)}</strong><p>${escapeHtml(text)}</p></div>`).join('')}</div></div></div>
+    <div class="derivation-step"><span class="derivation-number">3</span><div><strong>적용할 헌법 조항과 판단 기준</strong><div class="derivation-rights">${item.articles.map((id) => callout(articles[id]?.[0] || `헌법 제${id}조`, articles[id]?.[1] || '헌법상 기준을 확인하세요.')).join('')}</div><ul class="derivation-list">${item.standards.map(([title, text]) => `<li><strong>${escapeHtml(title)}</strong> — ${escapeHtml(text)}</li>`).join('')}</ul></div></div>
+    <div class="derivation-step"><span class="derivation-number">4</span><div><strong>${isActual ? '실제 사건의 결론' : '판단을 구성하는 방법'}</strong><div class="derivation-conclusion">${isActual ? `<strong>${escapeHtml(item.resultTitle)}</strong><p>${escapeHtml(item.actual)}</p><p>사실관계와 헌법상 기준을 연결해 실제 결론이 나온 이유를 검토해 보세요.</p>` : `<p>목적의 정당성, 수단의 적합성, 침해의 최소성, 법익의 균형성을 각각 사건 사실에 대입해 보세요. 대안이 있었는지, 제한으로 보호되는 이익과 제한되는 권리의 무게가 어떠한지가 핵심입니다.</p><ul class="derivation-list">${item.options.map(([title, desc]) => `<li><strong>${escapeHtml(title)}</strong> — ${escapeHtml(desc)}</li>`).join('')}</ul>`}</div></div></div>
+    <p class="small-note">실제 판례의 결론을 그대로 외우기보다, 제시된 조항과 사실이 어떤 판단으로 이어지는지 설명해 보세요.</p></section>`;
 }
 
 function renderSources(item) {
@@ -287,6 +299,29 @@ function bindStepEvents() {
     const saved = appState.judgments[item.id] ||= {}; saved[key] = event.target.value;
   });
   saveText('#first-reason', 'firstReason'); saveText('#fact-note', 'factNote'); saveText('#article-note', 'articleNote'); saveText('#final-reason', 'finalReason'); saveText('#reflection', 'reflection');
+  document.querySelector('#fact-note')?.addEventListener('input', (event) => {
+    const button = document.querySelector('#check-answer');
+    if (button) button.disabled = !event.target.value.trim();
+  });
+  document.querySelector('#check-answer')?.addEventListener('click', () => {
+    const saved = appState.judgments[item.id] ||= {};
+    saved.answerPrompted = true;
+    renderStep();
+    document.querySelector('#answer-confirmation')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  document.querySelectorAll('[data-cancel-answer]').forEach((button) => button.addEventListener('click', () => {
+    const saved = appState.judgments[item.id] ||= {};
+    saved.answerPrompted = false;
+    renderStep();
+    document.querySelector('#fact-note')?.focus();
+  }));
+  document.querySelectorAll('[data-confirm-answer]').forEach((button) => button.addEventListener('click', () => {
+    const saved = appState.judgments[item.id] ||= {};
+    saved.answerPrompted = false;
+    saved.answerRevealed = true;
+    renderStep();
+    document.querySelector('#answer-derivation')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
   document.querySelectorAll('[data-clue]').forEach((button) => button.addEventListener('click', () => {
     const clue = item.scene.turns[Number(button.dataset.clue)]?.[2];
     const textarea = document.querySelector('#fact-note');
