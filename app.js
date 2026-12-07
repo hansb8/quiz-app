@@ -112,7 +112,7 @@ const studyScreen = document.querySelector('#study-screen');
 const drawer = document.querySelector('#constitution-drawer');
 const drawerBackdrop = document.querySelector('#drawer-backdrop');
 const stepContent = document.querySelector('#step-content');
-const appState = { caseId: null, step: 0, choices: {}, judgments: {}, aiHistory: {} };
+const appState = { caseId: null, step: 0, choices: {}, judgments: {}, aiHistory: {}, aiQuota: {} };
 let toastTimer;
 
 function escapeHtml(value) {
@@ -249,16 +249,7 @@ function renderOutcome(item) {
     <div class="source-links">${item.sources.map((source) => `<a class="source-link" href="${source.url}" target="_blank" rel="noopener noreferrer"><span>${source.label}<small class="source-org">${source.org}</small></span><span>원문 보기 ↗</span></a>`).join('')}</div>`;
 }
 
-function readQuota(item) {
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(`constitution-quota-v2-${item.id}`) || '{}');
-    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return {};
-    return Object.fromEntries(Object.entries(saved).map(([key, value]) => {
-      const count = Number(value);
-      return [key, Number.isFinite(count) ? Math.max(0, Math.min(8, Math.floor(count))) : 0];
-    }));
-  } catch { return {}; }
-}
+function readQuota(item) { return appState.aiQuota[item.id] ||= {}; }
 function renderAiBox(item, stage) {
   const quota = readQuota(item, stage);
   const stageCount = quota[stage] || 0;
@@ -268,7 +259,7 @@ function renderAiBox(item, stage) {
   const id = `chat-${item.id}-${stage}`;
   const prompts = item.aiPrompts.map((prompt) => `<button type="button" class="prompt-button" data-prompt="${escapeHtml(prompt)}">${escapeHtml(prompt)}</button>`).join('');
   return `<section class="ai-card" data-chat="${id}" data-stage="${stage}"><div class="ai-card-head"><div class="ai-title"><span class="ai-avatar">문</span><span><strong>공식 자료 길잡이</strong><small>선별된 사건 자료 기반 · 실시간 검색 없음</small></span></div><span class="quota">이 단계 ${Math.max(0,2-stageCount)}/2 · 전체 ${Math.max(0,8-total)}/8</span></div>
-    <p class="ai-disclaimer">외부 AI나 웹 검색을 사용하지 않습니다. 질문과 답변은 이 기기에서만 처리하며, 앱에 미리 정리된 사건 자료와 공식 출처 중 관련 항목을 연결합니다. 자료 범위가 제한되어 있으니 원문을 직접 확인하고 판단하세요. 이름·학교명 등 개인정보는 입력하지 마세요.</p>
+    <p class="ai-disclaimer">외부 AI나 웹 검색을 사용하지 않습니다. 질문과 답변은 이 기기에서만 처리하며, 앱에 미리 정리된 사건 자료와 공식 출처 중 관련 항목을 연결합니다. 질문 한도는 실제 제출한 질문에만 적용되고 페이지를 새로 열면 초기화됩니다. 이름·학교명 등 개인정보는 입력하지 마세요.</p>
     <div class="chat-log" id="${id}-log">${history.map(renderGuideTurn).join('')}</div>
     <form class="chat-form" data-chat-form="${id}"><label class="sr-only" for="${id}-input">헌법 도우미에게 질문하기</label><input id="${id}-input" maxlength="500" autocomplete="off" placeholder="생각이나 질문을 입력해 보세요" ${disabled ? 'disabled' : ''}/><button type="submit" ${disabled ? 'disabled' : ''}>질문하기</button></form><div class="chat-prompts">${prompts}</div></section>`;
 }
@@ -330,7 +321,7 @@ async function askGuide(form) {
   const total = Object.values(quota).reduce((sum, value) => sum + Number(value || 0), 0);
   if ((quota[stage] || 0) >= 2 || total >= 8) { showToast('이 사건의 질문 횟수 한도에 도달했습니다.'); renderStep(); return; }
   quota[stage] = (quota[stage] || 0) + 1;
-  sessionStorage.setItem(`constitution-quota-v2-${item.id}`, JSON.stringify(quota));
+  appState.aiQuota[item.id] = quota;
   const historyKey = `${item.id}:${stage}`;
   const history = appState.aiHistory[historyKey] ||= [];
   history.push({ role: 'student', text: question });
