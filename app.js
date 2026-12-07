@@ -336,26 +336,38 @@ async function askGuide(form) {
 }
 
 function offlineGuide(item, question, stage) {
-  const normalize = (value) => value.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter((word) => word.length > 1);
+  const stopWords = new Set(['그','이','저','것','수','좀','뭐','뭐야','무엇','어떻게','왜','어떤','하는','해','돼','되','인가','일','일은','대해','에서','에게','그리고','또','정말','까요','주세요']);
+  const normalize = (value) => value.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/)
+    .map((word) => word.replace(/(으로는|에서는|에게는|으로|에서|에게|한테|부터|까지|처럼|보다|하고|이며|이고|은|는|이|가|을|를|의|에|와|과|도|만|요|야)$/u, ''))
+    .filter((word) => word.length > 1 && !stopWords.has(word));
   const terms = normalize(question);
   const candidates = [
     ...item.facts.map(([title, text]) => ({ kind:'사건 사실', title, text })),
     ...item.legal.map(([title, text]) => ({ kind:'법·조항', title, text })),
     ...item.standards.map(([title, text]) => ({ kind:'판단 기준', title, text }))
   ];
-  const score = (candidate) => {
-    const haystack = normalize(`${candidate.title} ${candidate.text}`).join(' ');
-    return terms.reduce((total, term) => total + (haystack.includes(term) ? (term.length > 3 ? 2 : 1) : 0), 0);
-  };
-  const matches = candidates.map((candidate) => ({ ...candidate, score:score(candidate) })).sort((a,b) => b.score-a.score);
-  const match = matches[0]?.score ? matches[0] : candidates.find((candidate) => candidate.kind === (stage === 'facts' ? '사건 사실' : stage === 'sources' ? '법·조항' : '판단 기준')) || candidates[0];
+  const matches = candidates.map((candidate) => {
+    const words = new Set(normalize(`${candidate.title} ${candidate.text}`));
+    const matchedTerms = terms.filter((term) => words.has(term));
+    const score = matchedTerms.reduce((total, term) => total + (term.length > 3 ? 2 : 1), 0);
+    return { ...candidate, score, matchedTerms };
+  }).sort((a,b) => b.score-a.score);
+  const best = matches[0];
+  const match = best?.score >= 2 ? best : null;
+  if (!match) {
+    return {
+      text:'현재 선택한 사건의 자료에서 질문과 직접 연결되는 근거를 찾지 못했습니다. 질문에 포함된 쟁점이나 용어를 조금 더 구체적으로 적거나, 관련 자료를 직접 검색해 확인해 보세요.',
+      source:null,
+      followUp:'어느 사건이나 권리, 법률 용어에 관해 알고 싶은지 한 가지를 더 알려줄 수 있나요?'
+    };
+  }
   const sourceKeywords = {
     'learning-data': [['개인정보','개인정보 보호법'], ['교육자료','초·중등교육법 제29조의2'], ['헌법','대한민국 헌법']],
     'school-violence': [['학교폭력','학교폭력예방법'], ['교육부','교육부 대입 자료'], ['헌법','대한민국 헌법']],
     'assembly-zone': [['집회','헌법재판소 결정'], ['헌법','대한민국 헌법'], ['법률','집회 및 시위에 관한 법률']],
     impeachment: [['탄핵','헌법재판소 결정'], ['헌법','대한민국 헌법'], ['국회','헌법재판소 결정']]
   }[item.id] || [];
-  const sourceTerm = sourceKeywords.find(([term]) => terms.some((word) => word.includes(term) || term.includes(word)));
+  const sourceTerm = sourceKeywords.find(([term]) => terms.includes(term));
   const source = item.sources.find((entry) => sourceTerm && entry.label.includes(sourceTerm[1])) || item.sources.find((entry) => {
     const text = `${entry.label} ${entry.org}`;
     return terms.some((term) => term.length > 2 && text.includes(term));
@@ -365,9 +377,7 @@ function offlineGuide(item, question, stage) {
     '법·조항':'이 조항이 보장하는 권리와 제한의 조건을 사건의 어떤 사실에 연결할 수 있을까요?',
     '판단 기준':'이 기준을 뒷받침하는 사실과 반대하는 사실을 각각 하나씩 찾아 비교해 볼까요?'
   };
-  const opening = match.score
-    ? `질문과 연결되는 ${match.kind} 자료로 「${match.title}」을 찾았습니다. ${match.text}`
-    : `입력한 질문과 직접 맞는 표현은 자료에서 찾지 못했습니다. 우선 「${match.title}」을 살펴보세요. ${match.text}`;
+  const opening = `질문과 연결되는 ${match.kind} 자료로 「${match.title}」을 찾았습니다. ${match.text}`;
   const nudge = stage === 'verdict'
     ? ' 최종 결론을 정하기 전에 이 근거가 다른 관점에서도 설득력 있는지 검토해 보세요.'
     : ' 이 자료는 하나의 판단 근거이며, 결론을 대신하지 않습니다.';
