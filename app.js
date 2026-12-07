@@ -258,15 +258,15 @@ function renderAiBox(item, stage) {
   const disabled = stageCount >= 2 || total >= 8;
   const id = `chat-${item.id}-${stage}`;
   const prompts = item.aiPrompts.map((prompt) => `<button type="button" class="prompt-button" data-prompt="${escapeHtml(prompt)}">${escapeHtml(prompt)}</button>`).join('');
-  return `<section class="ai-card" data-chat="${id}" data-stage="${stage}"><div class="ai-card-head"><div class="ai-title"><span class="ai-avatar">문</span><span><strong>공식 자료 길잡이</strong><small>선별된 사건 자료 기반 · 실시간 검색 없음</small></span></div><span class="quota">이 단계 ${Math.max(0,2-stageCount)}/2 · 전체 ${Math.max(0,8-total)}/8</span></div>
-    <p class="ai-disclaimer">외부 AI나 웹 검색을 사용하지 않습니다. 질문과 답변은 이 기기에서만 처리하며, 앱에 미리 정리된 사건 자료와 공식 출처 중 관련 항목을 연결합니다. 질문 한도는 실제 제출한 질문에만 적용되고 페이지를 새로 열면 초기화됩니다. 이름·학교명 등 개인정보는 입력하지 마세요.</p>
+  return `<section class="ai-card" data-chat="${id}" data-stage="${stage}"><div class="ai-card-head"><div class="ai-title"><span class="ai-avatar">문</span><span><strong>공식 자료 길잡이</strong><small>사건 자료 기반 답변 · 공식 검색 연결</small></span></div><span class="quota">이 단계 ${Math.max(0,2-stageCount)}/2 · 전체 ${Math.max(0,8-total)}/8</span></div>
+    <p class="ai-disclaimer">질문과 답변은 이 기기에서 처리하며, 답변에 쓸 사건 자료를 실시간으로 가져오지는 않습니다. 사건 자료에서 근거를 찾지 못하면 헌법재판소·국가법령정보센터의 공식 검색 페이지를 연결합니다. 검색하려면 새 창에서 질문을 직접 입력해 주세요. 질문 한도는 실제 제출한 질문에만 적용되고 페이지를 새로 열면 초기화됩니다. 이름·학교명 등 개인정보는 입력하지 마세요.</p>
     <div class="chat-log" id="${id}-log">${history.map(renderGuideTurn).join('')}</div>
     <form class="chat-form" data-chat-form="${id}"><label class="sr-only" for="${id}-input">헌법 도우미에게 질문하기</label><input id="${id}-input" maxlength="500" autocomplete="off" placeholder="생각이나 질문을 입력해 보세요" ${disabled ? 'disabled' : ''}/><button type="submit" ${disabled ? 'disabled' : ''}>질문하기</button></form><div class="chat-prompts">${prompts}</div></section>`;
 }
 
 function renderGuideTurn(turn) {
   const source = turn.source && typeof turn.source === 'object'
-    ? `<a class="bubble-source" href="${turn.source.url}" target="_blank" rel="noopener noreferrer">관련 공식 자료: ${escapeHtml(turn.source.label)} ↗</a>`
+    ? `<a class="bubble-source" href="${turn.source.url}" target="_blank" rel="noopener noreferrer">${turn.search ? '공식 검색 열기: ' : '관련 공식 자료: '}${escapeHtml(turn.source.label)} ↗</a>`
     : turn.source ? `<span class="bubble-source">근거 자료: ${escapeHtml(turn.source)}</span>` : '';
   return `<div class="chat-bubble ${turn.role === 'student' ? 'student' : ''}">${escapeHtml(turn.text)}${source}${turn.followUp ? `<span class="bubble-source">이어 생각해 볼 질문: ${escapeHtml(turn.followUp)}</span>` : ''}</div>`;
 }
@@ -362,9 +362,12 @@ function offlineGuide(item, question, stage) {
   if (!match) {
     return {
       text: asksForGeneralRole
-        ? '질문은 기관의 일반적인 역할을 묻고 있지만, 현재 사건 자료에는 그 역할을 설명하는 근거가 없습니다. 비슷한 단어가 포함된 조항을 답으로 연결하지 않겠습니다. 이 도우미는 실시간 검색을 하지 않으므로, 국가법령정보센터나 해당 기관의 공식 안내에서 확인해 주세요.'
-        : '현재 선택한 사건의 자료에서 질문과 직접 연결되는 근거를 찾지 못했습니다. 비슷한 단어가 있다는 이유만으로 다른 내용을 답으로 연결하지 않겠습니다. 이 도우미는 실시간 검색을 하지 않으므로, 관련 공식 자료를 직접 확인해 주세요.',
-      source:null,
+        ? '질문은 기관의 일반적인 역할을 묻고 있지만, 현재 사건 자료에는 그 역할을 설명하는 근거가 없습니다. 비슷한 단어가 포함된 조항을 답으로 연결하지 않겠습니다. 아래 공식 검색 페이지에서 질문을 직접 입력해 확인해 주세요.'
+        : '현재 선택한 사건 자료에서 질문과 직접 연결되는 근거를 찾지 못했습니다. 비슷한 단어가 있다는 이유만으로 다른 내용을 답으로 연결하지 않겠습니다. 아래 공식 검색 페이지에서 질문을 직접 입력해 확인해 주세요.',
+      source: /판례|헌재|위헌|결정례|헌법소원|심판/u.test(question)
+        ? { label:'헌법재판소 지능형 통합검색', url:'https://isearch.ccourt.go.kr/main.do' }
+        : { label:'국가법령정보센터 통합검색', url:'https://www.law.go.kr/' },
+      search:true,
       followUp:'질문이 현재 사건의 어떤 사실이나 헌법 기준과 연결되는지 구체화해 볼까요?'
     };
   }
