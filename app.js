@@ -341,6 +341,7 @@ function offlineGuide(item, question, stage) {
     .map((word) => word.replace(/(으로는|에서는|에게는|으로|에서|에게|한테|부터|까지|처럼|보다|하고|이며|이고|은|는|이|가|을|를|의|에|와|과|도|만|요|야)$/u, ''))
     .filter((word) => word.length > 1 && !stopWords.has(word));
   const terms = normalize(question);
+  const asksForGeneralRole = /(하는\s*일|무슨\s*일|역할|기능|담당\s*업무|무엇을\s*하|뭐\s*해|뭐야)/u.test(question);
   const candidates = [
     ...item.facts.map(([title, text]) => ({ kind:'사건 사실', title, text })),
     ...item.legal.map(([title, text]) => ({ kind:'법·조항', title, text })),
@@ -353,12 +354,18 @@ function offlineGuide(item, question, stage) {
     return { ...candidate, score, matchedTerms };
   }).sort((a,b) => b.score-a.score);
   const best = matches[0];
-  const match = best?.score >= 2 ? best : null;
+  // A passing mention is not enough to answer a general role/function question.
+  // The case materials only say that the school committee reviews educational
+  // materials; they do not explain the committee's general duties.
+  const hasExplicitRoleExplanation = best && /(역할|기능|업무|담당|권한|구성|선임|심의·의결|심의하고|의결한다)/u.test(`${best.title} ${best.text}`);
+  const match = best?.score >= 2 && (!asksForGeneralRole || hasExplicitRoleExplanation) ? best : null;
   if (!match) {
     return {
-      text:'현재 선택한 사건의 자료에서 질문과 직접 연결되는 근거를 찾지 못했습니다. 질문에 포함된 쟁점이나 용어를 조금 더 구체적으로 적거나, 관련 자료를 직접 검색해 확인해 보세요.',
+      text: asksForGeneralRole
+        ? '질문은 기관의 일반적인 역할을 묻고 있지만, 현재 사건 자료에는 그 역할을 설명하는 근거가 없습니다. 비슷한 단어가 포함된 조항을 답으로 연결하지 않겠습니다. 이 도우미는 실시간 검색을 하지 않으므로, 국가법령정보센터나 해당 기관의 공식 안내에서 확인해 주세요.'
+        : '현재 선택한 사건의 자료에서 질문과 직접 연결되는 근거를 찾지 못했습니다. 비슷한 단어가 있다는 이유만으로 다른 내용을 답으로 연결하지 않겠습니다. 이 도우미는 실시간 검색을 하지 않으므로, 관련 공식 자료를 직접 확인해 주세요.',
       source:null,
-      followUp:'어느 사건이나 권리, 법률 용어에 관해 알고 싶은지 한 가지를 더 알려줄 수 있나요?'
+      followUp:'질문이 현재 사건의 어떤 사실이나 헌법 기준과 연결되는지 구체화해 볼까요?'
     };
   }
   const sourceKeywords = {
@@ -425,3 +432,4 @@ drawerBackdrop.addEventListener('click', closeDrawer);
 document.querySelectorAll('.drawer-tabs button').forEach((button) => button.addEventListener('click', () => openDrawer(button.dataset.tab)));
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeDrawer(); });
 renderCases();
+
