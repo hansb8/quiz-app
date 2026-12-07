@@ -341,7 +341,7 @@ function offlineGuide(item, question, stage) {
     .map((word) => word.replace(/(으로는|에서는|에게는|으로|에서|에게|한테|부터|까지|처럼|보다|하고|이며|이고|은|는|이|가|을|를|의|에|와|과|도|만|요|야)$/u, ''))
     .filter((word) => word.length > 1 && !stopWords.has(word));
   const terms = normalize(question);
-  const asksForGeneralRole = /(하는\s*일|무슨\s*일|역할|기능|담당\s*업무|무엇을\s*하|뭐\s*해|뭐야)/u.test(question);
+  const asksForGeneralRole = /(하는\s*일|무슨\s*일|어떤\s*일을|역할|기능|담당\s*업무|무슨\s*업무)/u.test(question);
   const candidates = [
     ...item.facts.map(([title, text]) => ({ kind:'사건 사실', title, text })),
     ...item.legal.map(([title, text]) => ({ kind:'법·조항', title, text })),
